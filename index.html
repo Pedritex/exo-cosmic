@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exo-Cosmic - Selecciona tu Héroe</title>
+    <meta name="description" content="Elige tu personaje favorito en Exo-Cosmic y comienza tu aventura intergaláctica">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Background Animation -->
+    <div class="stars-container">
+        <div class="stars"></div>
+        <div class="stars2"></div>
+        <div class="stars3"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>EXO-COSMIC</h1>
+                <p class="tagline">Elige tu destino entre las estrellas</p>
+            </div>
+            <div class="user-section" id="userSection">
+                <button class="btn-login" id="loginBtn">Iniciar Sesión</button>
+                <div class="user-info hidden" id="userInfo">
+                    <span class="user-name" id="userName"></span>
+                    <button class="btn-logout" id="logoutBtn">Salir</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Game Info Section -->
+        <section class="game-info">
+            <h2 class="section-title">Selecciona tu Héroe</h2>
+            <p class="section-description">Cada personaje tiene habilidades únicas que definirán tu estrategia de
+                combate</p>
+        </section>
+
+        <!-- Characters Grid -->
+        <section class="characters-grid" id="charactersGrid">
+            <!-- Characters will be loaded dynamically -->
+        </section>
+
+        <!-- Character Detail Modal -->
+        <div class="modal hidden" id="characterModal">
+            <div class="modal-content">
+                <button class="modal-close" id="modalClose">&times;</button>
+                <div class="modal-body">
+                    <div class="character-image-large">
+                        <img id="modalCharacterImage" src="" alt="">
+                    </div>
+                    <div class="character-details">
+                        <h2 id="modalCharacterName"></h2>
+                        <p class="character-class" id="modalCharacterClass"></p>
+                        <p class="character-description" id="modalCharacterDescription"></p>
+
+                        <div class="character-stats">
+                            <h3>Estadísticas</h3>
+                            <div class="stat-bar">
+                                <span class="stat-label">Fuerza</span>
+                                <div class="stat-progress">
+                                    <div class="stat-fill" id="modalStatStrength"></div>
+                                </div>
+                            </div>
+                            <div class="stat-bar">
+                                <span class="stat-label">Velocidad</span>
+                                <div class="stat-progress">
+                                    <div class="stat-fill" id="modalStatSpeed"></div>
+                                </div>
+                            </div>
+                            <div class="stat-bar">
+                                <span class="stat-label">Defensa</span>
+                                <div class="stat-progress">
+                                    <div class="stat-fill" id="modalStatDefense"></div>
+                                </div>
+                            </div>
+                            <div class="stat-bar">
+                                <span class="stat-label">Energía</span>
+                                <div class="stat-progress">
+                                    <div class="stat-fill" id="modalStatEnergy"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="character-abilities">
+                            <h3>Habilidades Especiales</h3>
+                            <ul id="modalAbilitiesList"></ul>
+                        </div>
+
+                        <button class="btn-select" id="selectCharacterBtn">
+                            <span>Seleccionar Héroe</span>
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                                <path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Notification -->
+        <div class="notification hidden" id="notification">
+            <div class="notification-content">
+                <svg class="notification-icon" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <p id="notificationMessage"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="init.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
